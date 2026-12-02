@@ -109,6 +109,17 @@ const image = svg(input, { view: "uses", file: "app.api.orders", theme: "dark" }
 
 </details>
 
+## Use with Claude
+
+This repository is also a Claude Code plugin. Its skill, [`skills/layer-diagrams/SKILL.md`](skills/layer-diagrams/SKILL.md), tells Claude when to draw a layer diagram and how. The skill runs `cli.js` from the folder of the plugin, so you do not clone the repository by hand. Install the plugin in Claude Code:
+
+```
+/plugin marketplace add hpcsc/layer-diagrams
+/plugin install layer-diagrams@layer-diagrams
+```
+
+To try a change to the skill before you push it, add your clone as the marketplace instead: `/plugin marketplace add <path to the clone>`.
+
 ## Examples
 
 | Folder | What it shows |
