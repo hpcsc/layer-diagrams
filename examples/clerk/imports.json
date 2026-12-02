@@ -1,0 +1,1192 @@
+{
+ "language": "python",
+ "files": [
+  {
+   "id": "clerk",
+   "path": "clerk",
+   "lines": 161
+  },
+  {
+   "id": "clerk-audit",
+   "path": "clerk-audit",
+   "lines": 235
+  },
+  {
+   "id": "clerk-design",
+   "path": "clerk-design",
+   "lines": 176
+  },
+  {
+   "id": "clerk-feature",
+   "path": "clerk-feature",
+   "lines": 128
+  },
+  {
+   "id": "clerk-finish",
+   "path": "clerk-finish",
+   "lines": 41
+  },
+  {
+   "id": "clerk-fixup",
+   "path": "clerk-fixup",
+   "lines": 72
+  },
+  {
+   "id": "clerk-guidelines",
+   "path": "clerk-guidelines",
+   "lines": 122
+  },
+  {
+   "id": "clerk-isolate",
+   "path": "clerk-isolate",
+   "lines": 42
+  },
+  {
+   "id": "clerk-land",
+   "path": "clerk-land",
+   "lines": 44
+  },
+  {
+   "id": "clerk-learn",
+   "path": "clerk-learn",
+   "lines": 150
+  },
+  {
+   "id": "clerk-lint",
+   "path": "clerk-lint",
+   "lines": 87
+  },
+  {
+   "id": "clerk-mutants",
+   "path": "clerk-mutants",
+   "lines": 174
+  },
+  {
+   "id": "clerk-prepare",
+   "path": "clerk-prepare",
+   "lines": 35
+  },
+  {
+   "id": "clerk-receipt",
+   "path": "clerk-receipt",
+   "lines": 47
+  },
+  {
+   "id": "clerk-stats",
+   "path": "clerk-stats",
+   "lines": 65
+  },
+  {
+   "id": "clerk-status",
+   "path": "clerk-status",
+   "lines": 32
+  },
+  {
+   "id": "clerk-step",
+   "path": "clerk-step",
+   "lines": 193
+  },
+  {
+   "id": "clerk-story",
+   "path": "clerk-story",
+   "lines": 239
+  },
+  {
+   "id": "clerk-verify",
+   "path": "clerk-verify",
+   "lines": 43
+  },
+  {
+   "id": "clerk-watch",
+   "path": "clerk-watch",
+   "lines": 128
+  },
+  {
+   "id": "clerk_audit",
+   "path": "clerk_audit.py",
+   "lines": 235
+  },
+  {
+   "id": "clerk_audit_panel",
+   "path": "clerk_audit_panel.py",
+   "lines": 842
+  },
+  {
+   "id": "clerk_audit_round",
+   "path": "clerk_audit_round.py",
+   "lines": 750
+  },
+  {
+   "id": "clerk_audit_runner",
+   "path": "clerk_audit_runner.py",
+   "lines": 556
+  },
+  {
+   "id": "clerk_claim",
+   "path": "clerk_claim.py",
+   "lines": 22
+  },
+  {
+   "id": "clerk_design",
+   "path": "clerk_design.py",
+   "lines": 692
+  },
+  {
+   "id": "clerk_design_changes",
+   "path": "clerk_design_changes.py",
+   "lines": 136
+  },
+  {
+   "id": "clerk_durations",
+   "path": "clerk_durations.py",
+   "lines": 113
+  },
+  {
+   "id": "clerk_feature",
+   "path": "clerk_feature.py",
+   "lines": 628
+  },
+  {
+   "id": "clerk_fixup",
+   "path": "clerk_fixup.py",
+   "lines": 239
+  },
+  {
+   "id": "clerk_guidelines",
+   "path": "clerk_guidelines.py",
+   "lines": 363
+  },
+  {
+   "id": "clerk_harness",
+   "path": "clerk_harness.py",
+   "lines": 484
+  },
+  {
+   "id": "clerk_land",
+   "path": "clerk_land.py",
+   "lines": 383
+  },
+  {
+   "id": "clerk_learn",
+   "path": "clerk_learn.py",
+   "lines": 155
+  },
+  {
+   "id": "clerk_ledger",
+   "path": "clerk_ledger.py",
+   "lines": 399
+  },
+  {
+   "id": "clerk_lib",
+   "path": "clerk_lib.py",
+   "lines": 217
+  },
+  {
+   "id": "clerk_lint",
+   "path": "clerk_lint.py",
+   "lines": 345
+  },
+  {
+   "id": "clerk_method",
+   "path": "clerk_method.py",
+   "lines": 122
+  },
+  {
+   "id": "clerk_mutants",
+   "path": "clerk_mutants.py",
+   "lines": 640
+  },
+  {
+   "id": "clerk_mutation",
+   "path": "clerk_mutation.py",
+   "lines": 103
+  },
+  {
+   "id": "clerk_planned_design",
+   "path": "clerk_planned_design.py",
+   "lines": 268
+  },
+  {
+   "id": "clerk_progress",
+   "path": "clerk_progress.py",
+   "lines": 147
+  },
+  {
+   "id": "clerk_render",
+   "path": "clerk_render.py",
+   "lines": 288
+  },
+  {
+   "id": "clerk_repo",
+   "path": "clerk_repo.py",
+   "lines": 566
+  },
+  {
+   "id": "clerk_settings",
+   "path": "clerk_settings.py",
+   "lines": 273
+  },
+  {
+   "id": "clerk_stack",
+   "path": "clerk_stack.py",
+   "lines": 237
+  },
+  {
+   "id": "clerk_stats",
+   "path": "clerk_stats.py",
+   "lines": 687
+  },
+  {
+   "id": "clerk_steps",
+   "path": "clerk_steps.py",
+   "lines": 740
+  },
+  {
+   "id": "clerk_story",
+   "path": "clerk_story.py",
+   "lines": 585
+  },
+  {
+   "id": "clerk_survivors",
+   "path": "clerk_survivors.py",
+   "lines": 360
+  },
+  {
+   "id": "clerk_tasks",
+   "path": "clerk_tasks.py",
+   "lines": 467
+  },
+  {
+   "id": "clerk_verify",
+   "path": "clerk_verify.py",
+   "lines": 135
+  }
+ ],
+ "imports": [
+  {
+   "from": "clerk",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 33
+  },
+  {
+   "from": "clerk",
+   "to": "clerk_ledger",
+   "kind": "import-in-function",
+   "line": 101
+  },
+  {
+   "from": "clerk",
+   "to": "clerk_steps",
+   "kind": "import-in-function",
+   "line": 102
+  },
+  {
+   "from": "clerk",
+   "to": "clerk_repo",
+   "kind": "import-in-function",
+   "line": 111
+  },
+  {
+   "from": "clerk-audit",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 21
+  },
+  {
+   "from": "clerk-audit",
+   "to": "clerk_audit",
+   "kind": "import",
+   "line": 22
+  },
+  {
+   "from": "clerk-audit",
+   "to": "clerk_audit_panel",
+   "kind": "import",
+   "line": 23
+  },
+  {
+   "from": "clerk-audit",
+   "to": "clerk_audit_round",
+   "kind": "import",
+   "line": 24
+  },
+  {
+   "from": "clerk-audit",
+   "to": "clerk_audit_runner",
+   "kind": "import",
+   "line": 26
+  },
+  {
+   "from": "clerk-audit",
+   "to": "clerk_ledger",
+   "kind": "import",
+   "line": 27
+  },
+  {
+   "from": "clerk-audit",
+   "to": "clerk_steps",
+   "kind": "import",
+   "line": 28
+  },
+  {
+   "from": "clerk-design",
+   "to": "clerk_design",
+   "kind": "import",
+   "line": 41
+  },
+  {
+   "from": "clerk-design",
+   "to": "clerk_design_changes",
+   "kind": "import",
+   "line": 42
+  },
+  {
+   "from": "clerk-design",
+   "to": "clerk_planned_design",
+   "kind": "import",
+   "line": 44
+  },
+  {
+   "from": "clerk-design",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 45
+  },
+  {
+   "from": "clerk-design",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 46
+  },
+  {
+   "from": "clerk-feature",
+   "to": "clerk_feature",
+   "kind": "import",
+   "line": 27
+  },
+  {
+   "from": "clerk-feature",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 29
+  },
+  {
+   "from": "clerk-feature",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 30
+  },
+  {
+   "from": "clerk-finish",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 21
+  },
+  {
+   "from": "clerk-finish",
+   "to": "clerk_tasks",
+   "kind": "import",
+   "line": 22
+  },
+  {
+   "from": "clerk-fixup",
+   "to": "clerk_fixup",
+   "kind": "import",
+   "line": 34
+  },
+  {
+   "from": "clerk-fixup",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 35
+  },
+  {
+   "from": "clerk-guidelines",
+   "to": "clerk_guidelines",
+   "kind": "import",
+   "line": 39
+  },
+  {
+   "from": "clerk-guidelines",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 40
+  },
+  {
+   "from": "clerk-isolate",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 20
+  },
+  {
+   "from": "clerk-isolate",
+   "to": "clerk_land",
+   "kind": "import",
+   "line": 21
+  },
+  {
+   "from": "clerk-land",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 19
+  },
+  {
+   "from": "clerk-land",
+   "to": "clerk_land",
+   "kind": "import",
+   "line": 20
+  },
+  {
+   "from": "clerk-learn",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 38
+  },
+  {
+   "from": "clerk-learn",
+   "to": "clerk_learn",
+   "kind": "import",
+   "line": 39
+  },
+  {
+   "from": "clerk-lint",
+   "to": "clerk_lint",
+   "kind": "import",
+   "line": 28
+  },
+  {
+   "from": "clerk-lint",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 29
+  },
+  {
+   "from": "clerk-lint",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 30
+  },
+  {
+   "from": "clerk-lint",
+   "to": "clerk_tasks",
+   "kind": "import",
+   "line": 31
+  },
+  {
+   "from": "clerk-mutants",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 57
+  },
+  {
+   "from": "clerk-mutants",
+   "to": "clerk_mutants",
+   "kind": "import",
+   "line": 58
+  },
+  {
+   "from": "clerk-mutants",
+   "to": "clerk_mutation",
+   "kind": "import",
+   "line": 59
+  },
+  {
+   "from": "clerk-mutants",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 60
+  },
+  {
+   "from": "clerk-prepare",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 16
+  },
+  {
+   "from": "clerk-prepare",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 17
+  },
+  {
+   "from": "clerk-receipt",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 21
+  },
+  {
+   "from": "clerk-receipt",
+   "to": "clerk_tasks",
+   "kind": "import",
+   "line": 22
+  },
+  {
+   "from": "clerk-stats",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 13
+  },
+  {
+   "from": "clerk-stats",
+   "to": "clerk_ledger",
+   "kind": "import",
+   "line": 14
+  },
+  {
+   "from": "clerk-stats",
+   "to": "clerk_stats",
+   "kind": "import-in-function",
+   "line": 23
+  },
+  {
+   "from": "clerk-status",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 14
+  },
+  {
+   "from": "clerk-status",
+   "to": "clerk_tasks",
+   "kind": "import",
+   "line": 15
+  },
+  {
+   "from": "clerk-step",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 19
+  },
+  {
+   "from": "clerk-step",
+   "to": "clerk_ledger",
+   "kind": "import",
+   "line": 20
+  },
+  {
+   "from": "clerk-step",
+   "to": "clerk_planned_design",
+   "kind": "import",
+   "line": 21
+  },
+  {
+   "from": "clerk-step",
+   "to": "clerk_steps",
+   "kind": "import",
+   "line": 22
+  },
+  {
+   "from": "clerk-story",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 40
+  },
+  {
+   "from": "clerk-story",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 41
+  },
+  {
+   "from": "clerk-story",
+   "to": "clerk_stack",
+   "kind": "import",
+   "line": 42
+  },
+  {
+   "from": "clerk-story",
+   "to": "clerk_story",
+   "kind": "import",
+   "line": 43
+  },
+  {
+   "from": "clerk-verify",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 25
+  },
+  {
+   "from": "clerk-verify",
+   "to": "clerk_verify",
+   "kind": "import",
+   "line": 26
+  },
+  {
+   "from": "clerk-watch",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 29
+  },
+  {
+   "from": "clerk-watch",
+   "to": "clerk_progress",
+   "kind": "import",
+   "line": 30
+  },
+  {
+   "from": "clerk_audit",
+   "to": "clerk_claim",
+   "kind": "import",
+   "line": 3
+  },
+  {
+   "from": "clerk_audit",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 4
+  },
+  {
+   "from": "clerk_audit_panel",
+   "to": "clerk_mutants",
+   "kind": "import",
+   "line": 18
+  },
+  {
+   "from": "clerk_audit_round",
+   "to": "clerk_audit_panel",
+   "kind": "import",
+   "line": 18
+  },
+  {
+   "from": "clerk_audit_round",
+   "to": "clerk_audit",
+   "kind": "import",
+   "line": 19
+  },
+  {
+   "from": "clerk_audit_round",
+   "to": "clerk_ledger",
+   "kind": "import",
+   "line": 20
+  },
+  {
+   "from": "clerk_audit_round",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 21
+  },
+  {
+   "from": "clerk_audit_round",
+   "to": "clerk_stats",
+   "kind": "import",
+   "line": 22
+  },
+  {
+   "from": "clerk_audit_round",
+   "to": "clerk_steps",
+   "kind": "import",
+   "line": 23
+  },
+  {
+   "from": "clerk_audit_round",
+   "to": "clerk_survivors",
+   "kind": "import",
+   "line": 24
+  },
+  {
+   "from": "clerk_audit_round",
+   "to": "clerk_mutants",
+   "kind": "import-in-function",
+   "line": 215
+  },
+  {
+   "from": "clerk_audit_round",
+   "to": "clerk_design",
+   "kind": "import-in-function",
+   "line": 336
+  },
+  {
+   "from": "clerk_audit_runner",
+   "to": "clerk_audit_panel",
+   "kind": "import",
+   "line": 17
+  },
+  {
+   "from": "clerk_audit_runner",
+   "to": "clerk_audit",
+   "kind": "import",
+   "line": 18
+  },
+  {
+   "from": "clerk_audit_runner",
+   "to": "clerk_audit_round",
+   "kind": "import",
+   "line": 19
+  },
+  {
+   "from": "clerk_audit_runner",
+   "to": "clerk_ledger",
+   "kind": "import",
+   "line": 20
+  },
+  {
+   "from": "clerk_audit_runner",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 21
+  },
+  {
+   "from": "clerk_audit_runner",
+   "to": "clerk_render",
+   "kind": "import",
+   "line": 22
+  },
+  {
+   "from": "clerk_audit_runner",
+   "to": "clerk_harness",
+   "kind": "import-in-function",
+   "line": 174
+  },
+  {
+   "from": "clerk_design",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 24
+  },
+  {
+   "from": "clerk_design",
+   "to": "clerk_repo",
+   "kind": "import-in-function",
+   "line": 665
+  },
+  {
+   "from": "clerk_design_changes",
+   "to": "clerk_design",
+   "kind": "import",
+   "line": 7
+  },
+  {
+   "from": "clerk_design_changes",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 8
+  },
+  {
+   "from": "clerk_design_changes",
+   "to": "clerk_planned_design",
+   "kind": "import",
+   "line": 9
+  },
+  {
+   "from": "clerk_design_changes",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 10
+  },
+  {
+   "from": "clerk_design_changes",
+   "to": "clerk_tasks",
+   "kind": "import",
+   "line": 11
+  },
+  {
+   "from": "clerk_design_changes",
+   "to": "clerk_audit_panel",
+   "kind": "import-in-function",
+   "line": 98
+  },
+  {
+   "from": "clerk_design_changes",
+   "to": "clerk_settings",
+   "kind": "import-in-function",
+   "line": 99
+  },
+  {
+   "from": "clerk_feature",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 9
+  },
+  {
+   "from": "clerk_feature",
+   "to": "clerk_story",
+   "kind": "import",
+   "line": 10
+  },
+  {
+   "from": "clerk_fixup",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 4
+  },
+  {
+   "from": "clerk_fixup",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 5
+  },
+  {
+   "from": "clerk_guidelines",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 11
+  },
+  {
+   "from": "clerk_guidelines",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 12
+  },
+  {
+   "from": "clerk_guidelines",
+   "to": "clerk_settings",
+   "kind": "import-in-function",
+   "line": 212
+  },
+  {
+   "from": "clerk_harness",
+   "to": "clerk_lib",
+   "kind": "import-in-function",
+   "line": 433
+  },
+  {
+   "from": "clerk_land",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 16
+  },
+  {
+   "from": "clerk_land",
+   "to": "clerk_ledger",
+   "kind": "import",
+   "line": 17
+  },
+  {
+   "from": "clerk_land",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 18
+  },
+  {
+   "from": "clerk_land",
+   "to": "clerk_settings",
+   "kind": "import",
+   "line": 20
+  },
+  {
+   "from": "clerk_land",
+   "to": "clerk_steps",
+   "kind": "import-in-function",
+   "line": 231
+  },
+  {
+   "from": "clerk_learn",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 11
+  },
+  {
+   "from": "clerk_learn",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 12
+  },
+  {
+   "from": "clerk_ledger",
+   "to": "clerk_claim",
+   "kind": "import",
+   "line": 24
+  },
+  {
+   "from": "clerk_ledger",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 25
+  },
+  {
+   "from": "clerk_ledger",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 26
+  },
+  {
+   "from": "clerk_lint",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 4
+  },
+  {
+   "from": "clerk_mutants",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 14
+  },
+  {
+   "from": "clerk_mutants",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 15
+  },
+  {
+   "from": "clerk_mutants",
+   "to": "clerk_settings",
+   "kind": "import",
+   "line": 16
+  },
+  {
+   "from": "clerk_mutation",
+   "to": "clerk_mutants",
+   "kind": "import",
+   "line": 9
+  },
+  {
+   "from": "clerk_mutation",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 10
+  },
+  {
+   "from": "clerk_mutation",
+   "to": "clerk_ledger",
+   "kind": "import",
+   "line": 11
+  },
+  {
+   "from": "clerk_mutation",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 12
+  },
+  {
+   "from": "clerk_mutation",
+   "to": "clerk_survivors",
+   "kind": "import",
+   "line": 13
+  },
+  {
+   "from": "clerk_mutation",
+   "to": "clerk_tasks",
+   "kind": "import",
+   "line": 14
+  },
+  {
+   "from": "clerk_planned_design",
+   "to": "clerk_design",
+   "kind": "import",
+   "line": 7
+  },
+  {
+   "from": "clerk_planned_design",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 9
+  },
+  {
+   "from": "clerk_planned_design",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 10
+  },
+  {
+   "from": "clerk_progress",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 13
+  },
+  {
+   "from": "clerk_progress",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 14
+  },
+  {
+   "from": "clerk_render",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 20
+  },
+  {
+   "from": "clerk_repo",
+   "to": "clerk_claim",
+   "kind": "import",
+   "line": 17
+  },
+  {
+   "from": "clerk_repo",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 18
+  },
+  {
+   "from": "clerk_repo",
+   "to": "clerk_settings",
+   "kind": "import",
+   "line": 19
+  },
+  {
+   "from": "clerk_stack",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 27
+  },
+  {
+   "from": "clerk_stack",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 28
+  },
+  {
+   "from": "clerk_stack",
+   "to": "clerk_story",
+   "kind": "import",
+   "line": 29
+  },
+  {
+   "from": "clerk_stack",
+   "to": "clerk_design",
+   "kind": "import-in-function",
+   "line": 117
+  },
+  {
+   "from": "clerk_stack",
+   "to": "clerk_planned_design",
+   "kind": "import-in-function",
+   "line": 118
+  },
+  {
+   "from": "clerk_steps",
+   "to": "clerk_audit",
+   "kind": "import",
+   "line": 20
+  },
+  {
+   "from": "clerk_steps",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 21
+  },
+  {
+   "from": "clerk_steps",
+   "to": "clerk_method",
+   "kind": "import",
+   "line": 22
+  },
+  {
+   "from": "clerk_steps",
+   "to": "clerk_planned_design",
+   "kind": "import",
+   "line": 23
+  },
+  {
+   "from": "clerk_steps",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 24
+  },
+  {
+   "from": "clerk_steps",
+   "to": "clerk_tasks",
+   "kind": "import",
+   "line": 26
+  },
+  {
+   "from": "clerk_steps",
+   "to": "clerk_verify",
+   "kind": "import",
+   "line": 27
+  },
+  {
+   "from": "clerk_steps",
+   "to": "clerk_ledger",
+   "kind": "import",
+   "line": 28
+  },
+  {
+   "from": "clerk_steps",
+   "to": "clerk_stats",
+   "kind": "import-in-function",
+   "line": 535
+  },
+  {
+   "from": "clerk_story",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 10
+  },
+  {
+   "from": "clerk_story",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 11
+  },
+  {
+   "from": "clerk_survivors",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 4
+  },
+  {
+   "from": "clerk_survivors",
+   "to": "clerk_mutants",
+   "kind": "import",
+   "line": 5
+  },
+  {
+   "from": "clerk_survivors",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 7
+  },
+  {
+   "from": "clerk_tasks",
+   "to": "clerk_lint",
+   "kind": "import",
+   "line": 14
+  },
+  {
+   "from": "clerk_tasks",
+   "to": "clerk_durations",
+   "kind": "import",
+   "line": 15
+  },
+  {
+   "from": "clerk_tasks",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 16
+  },
+  {
+   "from": "clerk_tasks",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 17
+  },
+  {
+   "from": "clerk_tasks",
+   "to": "clerk_planned_design",
+   "kind": "import-in-function",
+   "line": 185
+  },
+  {
+   "from": "clerk_tasks",
+   "to": "clerk_survivors",
+   "kind": "import-in-function",
+   "line": 200
+  },
+  {
+   "from": "clerk_verify",
+   "to": "clerk_durations",
+   "kind": "import",
+   "line": 14
+  },
+  {
+   "from": "clerk_verify",
+   "to": "clerk_lib",
+   "kind": "import",
+   "line": 15
+  },
+  {
+   "from": "clerk_verify",
+   "to": "clerk_repo",
+   "kind": "import",
+   "line": 16
+  },
+  {
+   "from": "clerk_verify",
+   "to": "clerk_settings",
+   "kind": "import",
+   "line": 17
+  }
+ ],
+ "skipped": []
+}

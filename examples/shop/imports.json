@@ -1,0 +1,97 @@
+{
+ "language": "python",
+ "files": [
+  {
+   "id": "shop.cli",
+   "path": "shop/cli.py",
+   "lines": 9
+  },
+  {
+   "id": "shop.db",
+   "path": "shop/db.py",
+   "lines": 13
+  },
+  {
+   "id": "shop.orders.order",
+   "path": "shop/orders/order.py",
+   "lines": 7
+  },
+  {
+   "id": "shop.orders.service",
+   "path": "shop/orders/service.py",
+   "lines": 17
+  },
+  {
+   "id": "shop.payments.gateway",
+   "path": "shop/payments/gateway.py",
+   "lines": 5
+  },
+  {
+   "id": "shop.payments.refunds",
+   "path": "shop/payments/refunds.py",
+   "lines": 5
+  },
+  {
+   "id": "shop.settings",
+   "path": "shop/settings.py",
+   "lines": 2
+  }
+ ],
+ "imports": [
+  {
+   "from": "shop.cli",
+   "to": "shop.orders.service",
+   "kind": "import",
+   "line": 3
+  },
+  {
+   "from": "shop.db",
+   "to": "shop.settings",
+   "kind": "import",
+   "line": 1
+  },
+  {
+   "from": "shop.db",
+   "to": "shop.orders.order",
+   "kind": "import-in-function",
+   "line": 11
+  },
+  {
+   "from": "shop.orders.service",
+   "to": "shop.db",
+   "kind": "import",
+   "line": 1
+  },
+  {
+   "from": "shop.orders.service",
+   "to": "shop.payments.gateway",
+   "kind": "import",
+   "line": 3
+  },
+  {
+   "from": "shop.orders.service",
+   "to": "shop.orders.order",
+   "kind": "import",
+   "line": 4
+  },
+  {
+   "from": "shop.orders.service",
+   "to": "shop.payments.refunds",
+   "kind": "import-in-function",
+   "line": 15
+  },
+  {
+   "from": "shop.payments.gateway",
+   "to": "shop.settings",
+   "kind": "import",
+   "line": 1
+  },
+  {
+   "from": "shop.payments.refunds",
+   "to": "shop.payments.gateway",
+   "kind": "import",
+   "line": 1
+  }
+ ],
+ "skipped": []
+}

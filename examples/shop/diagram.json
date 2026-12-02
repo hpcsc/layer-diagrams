@@ -1,0 +1,26 @@
+{
+  "$schema": "../../docs/schema.json",
+  "title": "The layers of a small shop",
+  "intro": "A command line, two services, one domain type, two adapters and the settings. One import points up a layer, and the diagram allows it.",
+  "imports": "imports.json",
+  "selected": "shop.orders.service",
+  "layers": [
+    { "id": "interface", "name": "Interface", "about": "What a person calls", "match": ["shop.cli"] },
+    { "id": "services", "name": "Services", "about": "The work behind each command", "match": ["shop.*.service", "shop.payments.refunds"] },
+    { "id": "domain", "name": "Domain", "about": "A record, and the rules over it", "highlight": true, "match": ["shop.orders.order"] },
+    { "id": "adapters", "name": "Adapters", "about": "The payment provider and the database", "match": ["shop.payments.gateway", "shop.db"] },
+    { "id": "base", "name": "Base", "about": "Settings", "hideEdges": true, "match": ["shop.settings"] }
+  ],
+  "files": {
+    "shop.cli": { "about": "Reads the arguments and places an order." },
+    "shop.orders.service": { "about": "Places and cancels an order." },
+    "shop.payments.refunds": { "about": "Pays an amount back." },
+    "shop.orders.order": { "about": "Order: the item and the total." },
+    "shop.payments.gateway": { "about": "Charges an amount at the payment provider." },
+    "shop.db": { "about": "Saves rows, and creates the tables." },
+    "shop.settings": { "about": "The API key and the database URL." }
+  },
+  "allow": [
+    { "from": "shop.db", "to": "shop.orders.order", "reason": "The migration reads the fields of Order to create its table." }
+  ]
+}

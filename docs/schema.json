@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "layer-diagrams diagram",
+  "description": "The layers of some code, the files in each layer, and the edges between the files. docs/format.md describes each field.",
+  "type": "object",
+  "required": ["layers"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "description": "The title of the page." },
+    "intro": { "type": "string", "description": "HTML under the title." },
+    "notes": { "type": "string", "description": "HTML at the end of the page." },
+    "imports": {
+      "description": "The files and imports that extract found: the path of its JSON file, relative to this file, or the same object.",
+      "anyOf": [{ "type": "string", "minLength": 1 }, { "$ref": "#/$defs/extracted" }]
+    },
+    "selected": { "$ref": "#/$defs/id", "description": "The file or record that the page selects when it opens. Without it, the first file." },
+    "importTable": { "$ref": "#/$defs/id", "description": "The id of a layer. The page shows a table with each file in this layer and what it imports, by layer." },
+    "layers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/layer" }, "description": "The layers, from the top to the bottom. An edge must point down a layer, or stay inside one layer." },
+    "files": { "type": "object", "additionalProperties": { "$ref": "#/$defs/file" }, "description": "More about each file, by its id. Without imports, these are the files." },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" }, "description": "Edges that extract does not find, for example a process start." },
+    "allow": { "type": "array", "items": { "$ref": "#/$defs/allow" }, "description": "Edges that point up a layer and are not a problem." },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" }, "description": "Files that the code writes and reads: a ledger, a state file, a table." }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "pattern": { "type": "string", "minLength": 1, "description": "An id, or a pattern for ids: * matches any text, ? matches one character." },
+    "ids": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+
+    "layer": {
+      "type": "object",
+      "required": ["id", "match"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "description": "The name on the map. Without it, the id." },
+        "about": { "type": "string", "description": "One sentence under the name." },
+        "match": { "type": "array", "items": { "$ref": "#/$defs/pattern" }, "description": "The patterns of the files in this layer. A file must match the patterns of one layer only." },
+        "highlight": { "type": "boolean", "description": "Gives the row its own colour, for example for the domain types." },
+        "hideEdges": { "type": "boolean", "description": "Hides the edges into this layer until the reader shows them. Use it for a layer that most files import." }
+      }
+    },
+
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "about": { "type": "string", "description": "One or two sentences about the job of the file." },
+        "layer": { "$ref": "#/$defs/id", "description": "The id of a layer. It wins over the patterns of the layers." },
+        "path": { "type": "string", "description": "The path of the file. Only for a file that is not in the imports." },
+        "lines": { "type": "integer", "minimum": 0, "description": "The length of the file. Only for a file that is not in the imports." }
+      }
+    },
+
+    "edge": {
+      "type": "object",
+      "required": ["from", "to", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/pattern" },
+        "to": { "$ref": "#/$defs/pattern" },
+        "kind": { "enum": ["import", "import-in-function", "starts"], "description": "starts: from runs to as a process." },
+        "at": { "type": "string", "description": "Where the code makes the edge, for example a path and a line." },
+        "about": { "type": "string" }
+      }
+    },
+
+    "allow": {
+      "type": "object",
+      "required": ["from", "to", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/pattern" },
+        "to": { "$ref": "#/$defs/pattern" },
+        "kind": { "enum": ["import", "import-in-function", "starts"], "description": "Without it, an edge of any kind." },
+        "reason": { "type": "string", "minLength": 1, "description": "Why the edge can point up. The page shows it." }
+      }
+    },
+
+    "record": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Must not be the id of a file." },
+        "name": { "type": "string", "description": "The name on the map. Keep it short: the about text holds the full file names." },
+        "where": { "type": "string", "description": "Where the record is, for example: run folder." },
+        "about": { "type": "string" },
+        "writers": { "$ref": "#/$defs/ids" },
+        "readers": { "$ref": "#/$defs/ids" }
+      }
+    },
+
+    "extracted": {
+      "type": "object",
+      "required": ["files", "imports"],
+      "properties": {
+        "language": { "type": "string" },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": { "id": { "$ref": "#/$defs/id" }, "path": { "type": "string" }, "lines": { "type": "integer", "minimum": 0 } }
+          }
+        },
+        "imports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "kind"],
+            "properties": { "from": { "$ref": "#/$defs/id" }, "to": { "$ref": "#/$defs/id" }, "kind": { "enum": ["import", "import-in-function"] }, "line": { "type": "integer" } }
+          }
+        },
+        "skipped": { "type": "array" }
+      }
+    }
+  }
+}
