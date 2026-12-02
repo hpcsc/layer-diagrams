@@ -64,7 +64,7 @@ function figuresHtml(model) {
   const starts = model.edges.filter(e => e.kind === "starts").length;
   const lines = model.files.reduce((sum, f) => sum + (f.lines || 0), 0);
   const figures = [
-    [model.files.length, "files"],
+    [model.files.length, `${model.unit}s`],
     [lines.toLocaleString("en-US"), "lines"],
     [imports.length, toHidden ? `imports, ${toHidden} of them into ${model.layers.filter(l => l.hideEdges).map(l => l.name).join(" and ")}` : "imports"],
     [up.length, allowed ? `edges that point up a layer, ${allowed} of them allowed` : "edges that point up a layer"],
@@ -81,7 +81,7 @@ function crossingsSection(model) {
     .map(e => `<tr><td><code>${esc(e.from)}</code></td><td>${esc(verb(e))}</td><td><code>${esc(e.to)}</code></td><td>${esc(layerName(e.from))} to ${esc(layerName(e.to))}</td><td>${e.at ? `<code>${esc(e.at)}</code>` : "–"}</td><td>${e.allowed ? esc(e.allowed) : `<span class="ld-not-allowed">Not allowed</span>`}</td></tr>`)
     .join("");
   const table = up.length ? `<div class="ld-scroll"><table><thead><tr><th>From</th><th>Edge</th><th>To</th><th>Layers</th><th>Where</th><th>Allowed</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p>No edge points up a layer.</p>`;
-  const cycles = model.cycles.length ? `<h3>Cycles</h3><ul>${model.cycles.map(c => `<li>${c.map(id => `<code>${esc(id)}</code>`).join(", ")}</li>`).join("")}</ul>` : `<p>No files import each other in a cycle.</p>`;
+  const cycles = model.cycles.length ? `<h3>Cycles</h3><ul>${model.cycles.map(c => `<li>${c.map(id => `<code>${esc(id)}</code>`).join(", ")}</li>`).join("")}</ul>` : `<p>No ${model.unit}s import each other in a cycle.</p>`;
   return `<section class="ld-band ld-alt"><div class="ld-wrap ld-section"><div><h2>Edges that point up a layer</h2><p>An edge must point down a layer, or stay inside one layer. The diagram file can allow an edge that points up, with a reason.</p></div><div>${table}${cycles}</div></div></section>`;
 }
 
@@ -97,13 +97,13 @@ function importTableSection(model, layerId) {
       return `<tr><td><code>${esc(f.id)}</code></td>${cells}</tr>`;
     })
     .join("");
-  return `<section class="ld-band"><div class="ld-wrap ld-section"><div><h2>Each file in ${esc(layer.name)}, and what it imports</h2><p>Direct imports only. The map above follows them further down. ° marks an import inside a function.</p></div><div class="ld-scroll"><table><thead><tr><th>${esc(layer.name)}</th>${below.map(l => `<th>${esc(l.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
+  return `<section class="ld-band"><div class="ld-wrap ld-section"><div><h2>Each ${model.unit} in ${esc(layer.name)}, and what it imports</h2><p>Direct imports only. The map above follows them further down. ° marks an import inside a function.</p></div><div class="ld-scroll"><table><thead><tr><th>${esc(layer.name)}</th>${below.map(l => `<th>${esc(l.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
 }
 
 function recordsSection(model) {
   if (!model.records.length) return "";
   const rows = model.records.map(r => `<tr><td><b>${esc(r.name)}</b>${r.about ? `<br><span class="ld-none">${esc(r.about)}</span>` : ""}</td><td>${esc(r.where) || "–"}</td><td>${tagList(r.writers)}</td><td>${tagList(r.readers)}</td></tr>`).join("");
-  return `<section class="ld-band ld-alt"><div class="ld-wrap ld-section"><div><h2>Records, and the files that write and read them</h2></div><div class="ld-scroll"><table><thead><tr><th>Record</th><th>Where</th><th>Written by</th><th>Read by</th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
+  return `<section class="ld-band ld-alt"><div class="ld-wrap ld-section"><div><h2>Records, and the ${model.unit}s that write and read them</h2></div><div class="ld-scroll"><table><thead><tr><th>Record</th><th>Where</th><th>Written by</th><th>Read by</th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
 }
 
 function pickHtml(model) {
@@ -111,7 +111,7 @@ function pickHtml(model) {
     .map(l => [l.name, model.files.filter(f => f.layer === l.index).map(f => [f.id, f.id])])
     .concat(model.records.length ? [["Records", model.records.map(r => [r.id, r.name])]] : [])
     .filter(([, items]) => items.length);
-  return `<label for="ld-pick" class="ld-none">File</label><select id="ld-pick">${groups.map(([name, items]) => `<optgroup label="${esc(name)}">${items.map(([id, label]) => `<option value="${esc(id)}">${esc(label)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+  return `<label for="ld-pick" class="ld-none">${model.unit[0].toUpperCase()}${model.unit.slice(1)}</label><select id="ld-pick">${groups.map(([name, items]) => `<optgroup label="${esc(name)}">${items.map(([id, label]) => `<option value="${esc(id)}">${esc(label)}</option>`).join("")}</optgroup>`).join("")}</select>`;
 }
 
 function build(input) {
@@ -140,7 +140,7 @@ ${model.intro ? `<p class="ld-lede">${model.intro}</p>\n` : ""}${figuresHtml(mod
 <main class="ld-band" style="padding-top:0"><div class="ld-wrap ld-work">
 <div>
 <div class="ld-bar">
-<div class="ld-views" role="group" aria-label="View"><button type="button" data-view="uses" aria-pressed="true">What a file uses</button><button type="button" data-view="crossings" aria-pressed="false">Crossings</button></div>
+<div class="ld-views" role="group" aria-label="View"><button type="button" data-view="uses" aria-pressed="true">What a ${model.unit} uses</button><button type="button" data-view="crossings" aria-pressed="false">Crossings</button></div>
 ${pickHtml(model)}
 ${showBox}
 </div>

@@ -5,7 +5,7 @@ description: Draw the layers of a module or a code base as an interactive map, a
 
 Draw the layers with the layer-diagrams library. The library is in the plugin that holds this skill, at `${CLAUDE_PLUGIN_ROOT}`. Read `${CLAUDE_PLUGIN_ROOT}/docs/format.md` before you write a diagram, and keep `${CLAUDE_PLUGIN_ROOT}/examples/shop/diagram.json` open as the model. Write the diagram as JSON. In a diagram under `.scratches`, set `"$schema"` to the path of `${CLAUDE_PLUGIN_ROOT}/docs/schema.json`. Leave `"$schema"` out of a diagram that a repository keeps, because that path is only on this machine.
 
-The languages that `extract` reads are: Python. For another language, write the files and the edges in the diagram by hand, as `${CLAUDE_PLUGIN_ROOT}/docs/format.md` describes, or stop and say that the library has no extractor for it.
+The languages that `extract` reads are: Python and Go. For Go, each entry on the map is a package, not a file. For another language, write the files and the edges in the diagram by hand, as `${CLAUDE_PLUGIN_ROOT}/docs/format.md` describes, or stop and say that the library has no extractor for it.
 
 Write the files to `./.scratches/layer-diagrams/<slug>/` unless the caller names another place. `<slug>` is the module name in kebab case. When the caller wants the check in CI, put the diagram where the repository keeps its docs, and say where.
 
@@ -13,9 +13,12 @@ Write the files to `./.scratches/layer-diagrams/<slug>/` unless the caller names
 
 ```sh
 node "${CLAUDE_PLUGIN_ROOT}/cli.js" extract python <folder> [--include <pattern>] [--exclude <pattern>] -o <dir>/imports.json
+node "${CLAUDE_PLUGIN_ROOT}/cli.js" extract go <folder> [--include <pattern>] [--exclude <pattern>] -o <dir>/imports.json
 ```
 
-`--include` and `--exclude` match the id of a file: its module name, for example `shop.orders` or `clerk-audit`. Leave out tests unless the caller asks for them. Read each warning about a skipped file.
+`--include` and `--exclude` match the id of a file. In Python, the id is the module name, for example `shop.orders` or `clerk-audit`. In Go, the id is the folder of the package, relative to `<folder>`, for example `internal/orders`. Leave out tests unless the caller asks for them: the Go extractor always leaves them out. Read each warning about a skipped file.
+
+For Go, give the folder of the module, or a folder inside it. When the code has build tags, set `GOFLAGS=-tags=<tags>` for `extract`, or a package with only tagged files is missing from the map.
 
 ## 2. Find the layers
 

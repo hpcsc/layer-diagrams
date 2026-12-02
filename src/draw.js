@@ -24,7 +24,7 @@ function drawing() {
       highlight: l.highlight,
       items: model.files.filter(f => f.layer === i).map(f => ({ id: f.id, label: f.id, lines: f.lines, record: false })),
     }));
-    if (model.records.length) rows.push({ name: "Records", about: "What the files write and read", highlight: false, items: model.records.map(r => ({ id: r.id, label: r.name, lines: 0, record: true })) });
+    if (model.records.length) rows.push({ name: "Records", about: `What the ${model.unit}s write and read`, highlight: false, items: model.records.map(r => ({ id: r.id, label: r.name, lines: 0, record: true })) });
     return rows;
   }
 

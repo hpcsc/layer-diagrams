@@ -1,7 +1,7 @@
 {
   "name": "layer-diagrams",
   "description": "Draw the layers of some code as an interactive map, and check that every import points down a layer.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "hpcsc"
   },

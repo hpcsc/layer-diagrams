@@ -39,6 +39,8 @@ With `$schema`, your editor completes the field names and marks a misspelled fie
 
 Each file has an id. For Python, the id is the module name: `shop.orders.service` for `shop/orders/service.py`, and `shop.orders` for `shop/orders/__init__.py`. A script without the `.py` extension keeps its file name, for example `clerk-audit`.
 
+For Go, each entry is a package, not a file, and the page and the messages of `check` say "package". The id is the folder of the package, relative to the folder that you give to `extract`, for example `internal/orders`. The package in that folder itself takes the name of the folder.
+
 A pattern matches ids. `*` matches any text, dots too. `?` matches one character. Any other character matches itself. `shop.*.service` matches `shop.orders.service` and `shop.payments.service`.
 
 The fields `match`, `edges` and `allow` take patterns, and so do `--include` and `--exclude` of `extract`.
@@ -120,6 +122,8 @@ The reach of a file includes the records that it, or a file that it imports, wri
 }
 ```
 
+An import from Go also has `path`: the file that makes the import, because a package has more than one file.
+
 The Python extractor:
 
 - reads each `.py` file, and each file without an extension whose first line names Python;
@@ -132,6 +136,18 @@ The Python extractor:
 - lists a file that Python cannot parse in `skipped`, and keeps the file with no imports.
 
 It does not see an import that code builds at run time, such as `importlib.import_module(name)`. Add such an edge to `edges`.
+
+The Go extractor runs `go list ./...` in the folder, so the folder must be in a Go module, and `go` must be on the `PATH`. Set `GO` when `go` is not the right command. The Go extractor:
+
+- lists each package that `go list` finds, and leaves out the `vendor` and `testdata` folders, as `go list` does;
+- counts the lines of the Go files of each package, and leaves out the test files;
+- keeps only imports between the packages that it lists, so an import of the standard library or of another module gives no edge;
+- leaves out the imports of test files;
+- points each import at the first file of the package that makes it, and at its line;
+- uses the build constraints of this machine. Set `GOFLAGS`, for example `GOFLAGS=-tags=integration`, to give `go list` other build tags;
+- lists a package that `go list` reports an error for in `skipped`, and keeps the package.
+
+Go refuses an import cycle, so the check finds no cycle in Go code.
 
 ## The page
 

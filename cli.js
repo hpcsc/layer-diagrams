@@ -12,8 +12,10 @@ const usage = `Usage:
 <file> is a diagram: a .json file, or a JavaScript module that exports the same object.
 
 extract  reads the code in <folder> and writes its files and the imports between them as JSON, to
-         -o or to the standard output. The languages are: python. A pattern matches the id of a file:
-         its module name, for example shop.orders or clerk-audit. * matches any text, ? one character.
+         -o or to the standard output. The languages are: python, go. A pattern matches the id of a
+         file. In Python, the id is the module name, for example shop.orders or clerk-audit. In Go,
+         the id is the folder of the package, relative to <folder>, for example internal/orders.
+         * matches any text, ? one character. Set GOFLAGS to give go list its build tags.
 check    prints each problem that it finds, and exits with code 1 when there is one. An edge that
          points up a layer and is not allowed is a problem. A cycle of imports is a problem.
 build    writes one HTML file that opens on its own.

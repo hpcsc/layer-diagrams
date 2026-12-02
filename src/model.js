@@ -12,15 +12,18 @@ function layersOf(input, say) {
   });
 }
 
+const unitOf = input => (input.imports && input.imports.language === "go" ? "package" : "file");
+
 function filesOf(input, layers, say) {
   const extracted = input.imports;
+  const unit = unitOf(input);
   const files = new Map();
   for (const f of extracted ? extracted.files || [] : []) files.set(f.id, { id: f.id, path: f.path || "", lines: f.lines || 0, about: "" });
   const given = input.files || {};
   for (const [id, f] of Object.entries(given)) {
     if (!files.has(id)) {
       if (extracted) {
-        say(`files names "${id}", which is not a file in the imports`);
+        say(`files names "${id}", which is not a ${unit} in the imports`);
         continue;
       }
       files.set(id, { id, path: f.path || "", lines: f.lines || 0, about: "" });
@@ -32,23 +35,24 @@ function filesOf(input, layers, say) {
     const chosen = given[f.id] && given[f.id].layer;
     if (chosen) {
       if (layerIndex.has(chosen)) f.layer = layerIndex.get(chosen);
-      else say(`the file "${f.id}" names the layer "${chosen}", which does not exist`);
+      else say(`the ${unit} "${f.id}" names the layer "${chosen}", which does not exist`);
       continue;
     }
     const hits = layers.filter(l => l.match.some(m => matches(m, f.id)));
-    if (!hits.length) say(`the file "${f.id}" matches no layer`);
-    else if (hits.length > 1) say(`the file "${f.id}" matches more than one layer: ${hits.map(h => h.id).join(", ")}`);
+    if (!hits.length) say(`the ${unit} "${f.id}" matches no layer`);
+    else if (hits.length > 1) say(`the ${unit} "${f.id}" matches more than one layer: ${hits.map(h => h.id).join(", ")}`);
     else f.layer = hits[0].index;
   }
-  for (const l of layers) for (const m of l.match) if (![...files.keys()].some(id => matches(m, id))) say(`the layer "${l.id}": the pattern "${m}" matches no file`);
+  for (const l of layers) for (const m of l.match) if (![...files.keys()].some(id => matches(m, id))) say(`the layer "${l.id}": the pattern "${m}" matches no ${unit}`);
   return [...files.values()].filter(f => f.layer !== undefined).sort((a, b) => a.layer - b.layer);
 }
 
 function edgesOf(input, placed, say) {
+  const unit = unitOf(input);
   const ids = [...placed.keys()];
   const expand = (text, where) => {
     const found = ids.filter(id => matches(text, id));
-    if (!found.length) say(`${where} names "${text}", which matches no file in a layer`);
+    if (!found.length) say(`${where} names "${text}", which matches no ${unit} in a layer`);
     return found;
   };
   const edges = new Map();
@@ -60,7 +64,7 @@ function edgesOf(input, placed, say) {
   };
   for (const i of input.imports ? input.imports.imports || [] : []) {
     if (!placed.has(i.from) || !placed.has(i.to)) continue;
-    add({ from: i.from, to: i.to, kind: i.kind, at: i.line ? `${placed.get(i.from).path}:${i.line}` : "", about: "" });
+    add({ from: i.from, to: i.to, kind: i.kind, at: i.line ? `${i.path || placed.get(i.from).path}:${i.line}` : "", about: "" });
   }
   for (const e of input.edges || []) {
     const where = `the edge ${e.from} -> ${e.to}`;
@@ -105,14 +109,15 @@ function cyclesOf(files, edges) {
 }
 
 function recordsOf(input, placed, say) {
+  const unit = unitOf(input);
   const seen = new Set();
   return (input.records || []).map(r => {
-    if (placed.has(r.id)) say(`the record id "${r.id}" is also a file id`);
+    if (placed.has(r.id)) say(`the record id "${r.id}" is also a ${unit} id`);
     if (seen.has(r.id)) say(`the record id "${r.id}" is used twice`);
     seen.add(r.id);
     const known = (list, role) => (list || []).filter(id => {
       if (placed.has(id)) return true;
-      say(`the record "${r.id}" names the ${role} "${id}", which is not a file in a layer`);
+      say(`the record "${r.id}" names the ${role} "${id}", which is not a ${unit} in a layer`);
       return false;
     });
     return { id: r.id, name: r.name || r.id, where: r.where || "", about: r.about || "", writers: known(r.writers, "writer"), readers: known(r.readers, "reader") };
@@ -147,8 +152,8 @@ function resolve(input) {
   const records = recordsOf(input, placed, say);
   const ids = new Set(files.map(f => f.id));
   const selected = input.selected && (ids.has(input.selected) || records.some(r => r.id === input.selected)) ? input.selected : files.length ? files[0].id : "";
-  if (input.selected && selected !== input.selected) say(`selected names "${input.selected}", which is not a file in a layer or a record`);
-  const model = { title: input.title || "Layers", intro: input.intro || "", notes: input.notes || "", selected, layers: layers.map(({ match, ...l }) => l), files, records, edges, cycles };
+  if (input.selected && selected !== input.selected) say(`selected names "${input.selected}", which is not a ${unitOf(input)} in a layer or a record`);
+  const model = { unit: unitOf(input), title: input.title || "Layers", intro: input.intro || "", notes: input.notes || "", selected, layers: layers.map(({ match, ...l }) => l), files, records, edges, cycles };
   return { model, problems };
 }
 
@@ -159,7 +164,7 @@ function ruleProblems(model) {
   const problems = model.edges
     .filter(e => e.up && !e.allowed)
     .map(e => `"${e.from}" ${verb(e.kind)} "${e.to}" in a layer above it: ${layerName(e.from)} to ${layerName(e.to)}`);
-  for (const group of model.cycles) problems.push(`these files import each other in a cycle: ${group.join(", ")}`);
+  for (const group of model.cycles) problems.push(`these ${model.unit}s import each other in a cycle: ${group.join(", ")}`);
   return problems;
 }
 

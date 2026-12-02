@@ -95,7 +95,7 @@
       "type": "object",
       "required": ["files", "imports"],
       "properties": {
-        "language": { "type": "string" },
+        "language": { "type": "string", "description": "python or go. For go, the page and the check say package instead of file." },
         "files": {
           "type": "array",
           "items": {
@@ -109,7 +109,7 @@
           "items": {
             "type": "object",
             "required": ["from", "to", "kind"],
-            "properties": { "from": { "$ref": "#/$defs/id" }, "to": { "$ref": "#/$defs/id" }, "kind": { "enum": ["import", "import-in-function"] }, "line": { "type": "integer" } }
+            "properties": { "from": { "$ref": "#/$defs/id" }, "to": { "$ref": "#/$defs/id" }, "kind": { "enum": ["import", "import-in-function"] }, "path": { "type": "string", "description": "The file that makes the import, when the entry is not one file, as for a Go package." }, "line": { "type": "integer" } }
           }
         },
         "skipped": { "type": "array" }

@@ -25,7 +25,7 @@ function start(drawing) {
   const key = () =>
     `<div class="ld-key"><div>${sample("normal", false)}import</div>` +
     `<div>${sample("normal", true)}import inside a function (°), a write, or an import inside one layer</div>` +
-    `<div>${sample("crossing", true)}starts a file as a process</div>` +
+    `<div>${sample("crossing", true)}starts a ${model.unit} as a process</div>` +
     `<div>${sample("crossing", false)}points up a layer, or is part of a cycle</div>` +
     `<p class="ld-none">The bar under a name shows its length in lines.${hiddenNames.length ? ` Edges into ${esc(hiddenNames.join(" and "))} stay hidden until you tick the box above the map.` : ""}</p></div>`;
 
@@ -56,11 +56,11 @@ function start(drawing) {
     const records = reached.filter(id => recordById.has(id)).map(id => recordById.get(id).name);
     const usedBy = [...new Set(model.edges.filter(e => e.to === f.id).map(e => e.from))];
     return (
-      `<h3>${esc(f.id)}</h3><p>${f.about ? `${esc(f.about)} ` : ""}${f.lines} lines. ${esc(model.layers[f.layer].name)} layer.${f.path ? ` <code>${esc(f.path)}</code>` : ""}</p>` +
+      `<h3>${esc(f.id)}</h3><p>${f.about ? `${esc(f.about)} ` : ""}${f.lines} lines. ${esc(model.layers[f.layer].name)} layer.${f.path && f.path !== f.id ? ` <code>${esc(f.path)}</code>` : ""}</p>` +
       `<h4>Imports</h4>${tags(imports)}` +
       (starts.length ? `<h4>Starts as a process</h4>${tags(starts, "crossing")}` : "") +
       `<h4>Reaches through them</h4>${tags(through)}` +
-      (model.records.length ? `<h4>Records that these files write</h4>${tags(records)}` : "") +
+      (model.records.length ? `<h4>Records that these ${model.unit}s write</h4>${tags(records)}` : "") +
       `<h4>Used by</h4>${tags(usedBy)}${key()}`
     );
   }

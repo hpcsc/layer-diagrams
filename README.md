@@ -13,7 +13,7 @@ This image is [`examples/shop/diagram.json`](examples/shop/diagram.json), writte
 
 ## Install
 
-Clone this repository. You need Node 18 or later. The library has no npm dependencies. `extract python` needs Python 3: set `PYTHON` when `python3` is not the right command.
+Clone this repository. You need Node 18 or later. The library has no npm dependencies. `extract python` needs Python 3: set `PYTHON` when `python3` is not the right command. `extract go` needs Go: set `GO` when `go` is not the right command.
 
 ## Quick start
 
@@ -83,7 +83,7 @@ The page has two views of the map. **What a file uses** lights the files that on
 
 | Command | What it does |
 |---|---|
-| `extract <language> <folder>` | Writes the files and the imports of the code as JSON. The languages are: `python`. |
+| `extract <language> <folder>` | Writes the files and the imports of the code as JSON. The languages are: `python`, `go`. For Go, each entry is a package. |
 | `check <file>` | Prints each problem, and exits with code 1 when there is one |
 | `build <file>` | Writes one HTML page that opens on its own |
 | `svg <file>` | Writes the map as one SVG image: the crossings, or what one file uses |
@@ -124,6 +124,7 @@ claude --plugin-dir <path to the clone>
 | Folder | What it shows |
 |---|---|
 | [`examples/shop`](examples/shop/diagram.json) | A small Python package with five layers and one allowed import that points up. Its code is in the folder, and a test extracts it again. |
+| [`examples/billing`](examples/billing/diagram.json) | A small Go module with five layers. Each box is a package. Its code is in the folder, and a test extracts it again. |
 | [`examples/clerk`](examples/clerk/diagram.json) | 52 Python files in six layers, with process starts, records and an import table |
 
 <details>
@@ -131,7 +132,7 @@ claude --plugin-dir <path to the clone>
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the tests. They need Python 3 for the extractor. |
+| `npm test` | Runs the tests. They need Python 3. The tests of the Go extractor skip when Go is not on the `PATH`. |
 | `npm run examples` | Builds the example pages into `dist/` |
 | `npm run images` | Writes the README images in `docs/images` from the shop example |
 

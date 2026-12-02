@@ -1,6 +1,6 @@
 {
   "name": "layer-diagrams",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Draw the layers of some code, and check that every import points down a layer.",
   "main": "src/index.js",
   "bin": {
@@ -14,7 +14,7 @@
   ],
   "scripts": {
     "test": "node --test",
-    "examples": "node cli.js build examples/shop/diagram.json -o dist/shop.html && node cli.js build examples/clerk/diagram.json -o dist/clerk.html",
+    "examples": "node cli.js build examples/shop/diagram.json -o dist/shop.html && node cli.js build examples/billing/diagram.json -o dist/billing.html && node cli.js build examples/clerk/diagram.json -o dist/clerk.html",
     "images": "node cli.js svg examples/shop/diagram.json --width 760 -o docs/images/shop-crossings.svg && node cli.js svg examples/shop/diagram.json --width 760 --theme dark -o docs/images/dark/shop-crossings.svg && node cli.js svg examples/shop/diagram.json --width 760 --view uses --file shop.cli -o docs/images/shop-uses.svg && node cli.js svg examples/shop/diagram.json --width 760 --view uses --file shop.cli --theme dark -o docs/images/dark/shop-uses.svg"
   },
   "engines": {

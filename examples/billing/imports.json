@@ -1,0 +1,94 @@
+{
+ "language": "go",
+ "files": [
+  {
+   "id": "cmd/billing",
+   "path": "cmd/billing",
+   "lines": 16
+  },
+  {
+   "id": "internal/config",
+   "path": "internal/config",
+   "lines": 10
+  },
+  {
+   "id": "internal/invoice",
+   "path": "internal/invoice",
+   "lines": 13
+  },
+  {
+   "id": "internal/invoicing",
+   "path": "internal/invoicing",
+   "lines": 14
+  },
+  {
+   "id": "internal/postgres",
+   "path": "internal/postgres",
+   "lines": 14
+  },
+  {
+   "id": "internal/stripe",
+   "path": "internal/stripe",
+   "lines": 7
+  }
+ ],
+ "imports": [
+  {
+   "from": "cmd/billing",
+   "to": "internal/invoicing",
+   "kind": "import",
+   "path": "cmd/billing/main.go",
+   "line": 7
+  },
+  {
+   "from": "internal/config",
+   "to": "internal/invoice",
+   "kind": "import",
+   "path": "internal/config/config.go",
+   "line": 3
+  },
+  {
+   "from": "internal/invoicing",
+   "to": "internal/invoice",
+   "kind": "import",
+   "path": "internal/invoicing/service.go",
+   "line": 4
+  },
+  {
+   "from": "internal/invoicing",
+   "to": "internal/postgres",
+   "kind": "import",
+   "path": "internal/invoicing/service.go",
+   "line": 5
+  },
+  {
+   "from": "internal/invoicing",
+   "to": "internal/stripe",
+   "kind": "import",
+   "path": "internal/invoicing/service.go",
+   "line": 6
+  },
+  {
+   "from": "internal/postgres",
+   "to": "internal/config",
+   "kind": "import",
+   "path": "internal/postgres/store.go",
+   "line": 4
+  },
+  {
+   "from": "internal/postgres",
+   "to": "internal/invoice",
+   "kind": "import",
+   "path": "internal/postgres/store.go",
+   "line": 5
+  },
+  {
+   "from": "internal/stripe",
+   "to": "internal/config",
+   "kind": "import",
+   "path": "internal/stripe/client.go",
+   "line": 3
+  }
+ ],
+ "skipped": []
+}

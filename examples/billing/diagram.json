@@ -1,0 +1,25 @@
+{
+  "$schema": "../../docs/schema.json",
+  "title": "The layers of a small Go billing service",
+  "intro": "A command, one service, one domain package, two adapters and the settings. Each box is a Go package. One import points up a layer, and the diagram allows it.",
+  "imports": "imports.json",
+  "selected": "internal/invoicing",
+  "layers": [
+    { "id": "commands", "name": "Commands", "about": "What a person runs", "match": ["cmd/*"] },
+    { "id": "services", "name": "Services", "about": "The work behind each command", "match": ["internal/invoicing"] },
+    { "id": "adapters", "name": "Adapters", "about": "The database and the payment provider", "match": ["internal/postgres", "internal/stripe"] },
+    { "id": "domain", "name": "Domain", "about": "A record, and the rules over it", "highlight": true, "match": ["internal/invoice"] },
+    { "id": "base", "name": "Base", "about": "Settings", "hideEdges": true, "match": ["internal/config"] }
+  ],
+  "files": {
+    "cmd/billing": { "about": "Reads the customer and issues an invoice." },
+    "internal/invoicing": { "about": "Issues an invoice: charges the customer and saves the invoice." },
+    "internal/invoice": { "about": "Invoice: the customer, the total and the currency." },
+    "internal/postgres": { "about": "Saves invoices." },
+    "internal/stripe": { "about": "Charges an amount at the payment provider." },
+    "internal/config": { "about": "The API key, the database URL and the default currency." }
+  },
+  "allow": [
+    { "from": "internal/config", "to": "internal/invoice", "reason": "The default currency is an invoice.Currency." }
+  ]
+}

@@ -139,7 +139,62 @@ test("extract", async t => {
   });
 
   await t.test("refuses a language that has no extractor", () => {
-    assert.throws(() => extract("cobol", tempFolder()), /no extractor for "cobol"/);
+    assert.throws(() => extract("cobol", tempFolder()), /no extractor for "cobol". The extractors are: python, go/);
+  });
+});
+
+const noGo = spawnSync(process.env.GO || "go", ["version"]).error ? "go is not on the PATH" : false;
+const goModule = files => writeTree({ "go.mod": "module example.com/app\n\ngo 1.21\n", ...files });
+
+test("extract go", { skip: noGo }, async t => {
+  await t.test("lists each package with the lines of its Go files, without the tests", () => {
+    const root = goModule({
+      "internal/orders/order.go": "package orders\n\ntype Order struct{}\n",
+      "internal/orders/service.go": "package orders\n\nfunc Place() Order {\n\treturn Order{}\n}\n",
+      "internal/orders/order_test.go": "package orders\n\nimport \"testing\"\n\nfunc TestPlace(t *testing.T) {}\n",
+    });
+    assert.deepStrictEqual(extract("go", root).files, [{ id: "internal/orders", path: "internal/orders", lines: 8 }]);
+  });
+
+  await t.test("points each import at the file and the line that make it", () => {
+    const root = goModule({
+      "cmd/app/main.go": 'package main\n\nimport (\n\t"fmt"\n\n\t"example.com/app/internal/orders"\n)\n\nfunc main() { fmt.Println(orders.Name) }\n',
+      "internal/orders/order.go": 'package orders\n\nconst Name = "orders"\n',
+    });
+    assert.deepStrictEqual(extract("go", root).imports, [{ from: "cmd/app", to: "internal/orders", kind: "import", path: "cmd/app/main.go", line: 6 }]);
+  });
+
+  await t.test("takes no edge to the standard library or to a package outside the folder", () => {
+    const root = goModule({
+      "internal/orders/order.go": 'package orders\n\nimport (\n\t"strings"\n\n\t"example.com/app/internal/money"\n)\n\nvar Name = strings.ToUpper(money.Unit)\n',
+      "internal/money/money.go": 'package money\n\nconst Unit = "aud"\n',
+    });
+    const found = extract("go", path.join(root, "internal", "orders"));
+    assert.deepStrictEqual([found.files.map(f => f.id), found.imports], [["orders"], []]);
+  });
+
+  await t.test("gives the package at the root of the folder the name of the folder", () => {
+    const root = goModule({ "main.go": 'package main\n\nimport "example.com/app/internal/money"\n\nfunc main() { _ = money.Unit }\n', "internal/money/money.go": 'package money\n\nconst Unit = "aud"\n' });
+    assert.deepStrictEqual(importsOf(extract("go", root)), [`${path.basename(root)} -> internal/money import`]);
+  });
+
+  await t.test("leaves out the imports of test files", () => {
+    const root = goModule({
+      "internal/orders/order.go": "package orders\n",
+      "internal/orders/order_test.go": 'package orders\n\nimport (\n\t"testing"\n\n\t"example.com/app/internal/money"\n)\n\nfunc TestUnit(t *testing.T) { _ = money.Unit }\n',
+      "internal/money/money.go": 'package money\n\nconst Unit = "aud"\n',
+    });
+    assert.deepStrictEqual(extract("go", root).imports, []);
+  });
+
+  await t.test("matches --include and --exclude against the folder of a package", () => {
+    const root = goModule({ "internal/orders/order.go": "package orders\n", "internal/money/money.go": "package money\n", "tools/gen/main.go": "package main\n\nfunc main() {}\n" });
+    const found = extract("go", root, { include: ["internal/*"], exclude: ["internal/money"] });
+    assert.deepStrictEqual(found.files.map(f => f.id), ["internal/orders"]);
+  });
+
+  await t.test("reports a folder that is not in a Go module", () => {
+    assert.throws(() => extract("go", tempFolder()), /go list found no package in .*: pattern \.\/\.\.\.: directory prefix \. does not contain main module/);
   });
 });
 
@@ -171,6 +226,14 @@ test("layers", async t => {
     const input = threeLayers();
     input.layers[0].match.push("missing*");
     assert.ok(check(input).includes('the layer "top": the pattern "missing*" matches no file'));
+  });
+
+  await t.test("a diagram of Go code calls each entry a package", () => {
+    const input = threeLayers({ imports: { language: "go", files: [{ id: "app" }, { id: "service" }, { id: "store" }, { id: "tools/gen" }], imports: [] }, files: {} });
+    assert.ok(check(input).includes('the package "tools/gen" matches no layer'));
+    const html = build(input);
+    assert.match(html, /<span>packages<\/span>/);
+    assert.match(html, /What a package uses/);
   });
 
   await t.test("with an imports file, a file in files that extract did not find is a problem", () => {
@@ -306,6 +369,11 @@ test("examples", async t => {
   await t.test("the imports file of shop matches its code", () => {
     const saved = JSON.parse(fs.readFileSync(path.join(examples, "shop", "imports.json"), "utf8"));
     assert.deepStrictEqual(extract("python", path.join(examples, "shop", "code")), saved);
+  });
+
+  await t.test("the imports file of billing matches its code", { skip: noGo }, () => {
+    const saved = JSON.parse(fs.readFileSync(path.join(examples, "billing", "imports.json"), "utf8"));
+    assert.deepStrictEqual(extract("go", path.join(examples, "billing", "code")), saved);
   });
 });
 
